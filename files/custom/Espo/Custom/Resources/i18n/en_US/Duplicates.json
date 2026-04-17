@@ -14,6 +14,14 @@
     "errors": "Warnings",
     "debug": "Debug",
     "Lead": "Lead",
-    "Account": "Account"
+    "Account": "Account",
+    "deleteRecordTitle": "Delete this record",
+    "confirmDelete": "Delete"
+  },
+  "messages": {
+    "deleteRecordConfirm": "Delete this record? It will be removed according to your CRM rules (including the recycle bin if enabled).",
+    "deleteRecordSuccess": "Record deleted.",
+    "deleteRecordFailed": "Could not delete the record.",
+    "deleteRecordForbidden": "You do not have permission to delete this record."
   }
 }

@@ -1,6 +1,15 @@
 define('custom:views/duplicates/report', ['view', 'lib!handlebars'], function (Dep, Handlebars) {
     return Dep.extend({
         templateContent: [
+            '<style>',
+            '    .duplicates-item-row { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 6px 0; flex-wrap: wrap; }',
+            '    .duplicates-item-row .duplicate-record-link { flex: 1 1 auto; min-width: 0; word-break: break-word; }',
+            '    .duplicates-item-row .btn-duplicate-delete { flex: 0 0 auto; padding: 1px 6px; line-height: 1.2; border: 1px solid transparent; border-radius: 3px; background: transparent; color: #c55; opacity: 0.65; }',
+            '    .duplicates-item-row:hover .btn-duplicate-delete { opacity: 1; background-color: rgba(200, 80, 80, 0.08); border-color: rgba(200, 80, 80, 0.25); }',
+            '    .duplicates-item-row .btn-duplicate-delete:focus { outline: thin dotted; outline-offset: 1px; }',
+            '    .duplicates-item-row .btn-duplicate-delete:disabled { opacity: 0.35; cursor: not-allowed; }',
+            '    .duplicates-item-row .btn-duplicate-delete .delete-icon { font-size: 12px; vertical-align: middle; }',
+            '</style>',
             '<div class="page-header">',
             '    <h3>{{title}}</h3>',
             '    <div class="header-buttons pull-right">',
@@ -44,7 +53,14 @@ define('custom:views/duplicates/report', ['view', 'lib!handlebars'], function (D
             '                <div><strong>{{displayValue}}</strong> <span class="text-muted">({{count}})</span></div>',
             '                <ul style="margin-top: 8px;">',
             '                    {{#each items}}',
-            '                        <li><a href="{{url}}">{{entityType}}: {{name}}</a></li>',
+            '                    <li>',
+            '                        <div class="duplicates-item-row">',
+            '                            <a class="duplicate-record-link" href="{{url}}">{{entityType}}: {{name}}</a>',
+            '                            <button type="button" class="btn-duplicate-delete" data-action="deleteDuplicateRecord" data-entity-type="{{entityType}}" data-id="{{id}}" title="{{@root.deleteRecordTitle}}">',
+            '                                <span class="delete-icon fas fa-trash-alt" aria-hidden="true"></span>',
+            '                            </button>',
+            '                        </div>',
+            '                    </li>',
             '                    {{/each}}',
             '                </ul>',
             '            </div>',
@@ -60,6 +76,11 @@ define('custom:views/duplicates/report', ['view', 'lib!handlebars'], function (D
         events: {
             'click [data-action="refresh"]': function () {
                 this.loadReport();
+            },
+            'click [data-action="deleteDuplicateRecord"]': function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.deleteDuplicateRecord(e.currentTarget);
             }
         },
 
@@ -71,6 +92,7 @@ define('custom:views/duplicates/report', ['view', 'lib!handlebars'], function (D
             this.noneLabel = this.getLanguage().translate('none', 'labels', 'Duplicates');
             this.notesLabel = this.getLanguage().translate('notes', 'labels', 'Duplicates');
             this.errorsLabel = this.getLanguage().translate('errors', 'labels', 'Duplicates');
+            this.deleteRecordTitle = this.getLanguage().translate('deleteRecordTitle', 'labels', 'Duplicates');
             this.reportData = {summaryCards: [], sections: [], notes: [], warnings: []};
             this.wait(true);
             this.loadReport();
@@ -84,6 +106,7 @@ define('custom:views/duplicates/report', ['view', 'lib!handlebars'], function (D
                 noneLabel: this.noneLabel,
                 notesLabel: this.notesLabel,
                 errorsLabel: this.errorsLabel,
+                deleteRecordTitle: this.deleteRecordTitle,
                 generatedAt: this.reportData.generatedAt || '',
                 summaryCards: this.reportData.summaryCards || [],
                 sections: this.reportData.sections || [],
@@ -155,6 +178,50 @@ define('custom:views/duplicates/report', ['view', 'lib!handlebars'], function (D
                         console.error(xhr);
                     }
                 });
+        },
+
+        deleteDuplicateRecord: function (buttonEl) {
+            var self = this;
+            var entityType = buttonEl.getAttribute('data-entity-type');
+            var id = buttonEl.getAttribute('data-id');
+
+            if (!entityType || !id) {
+                return;
+            }
+
+            var lang = this.getLanguage();
+            var message = lang.translate('deleteRecordConfirm', 'messages', 'Duplicates');
+            var confirmText = lang.translate('confirmDelete', 'labels', 'Duplicates');
+
+            var runDelete = function () {
+                buttonEl.disabled = true;
+
+                Espo.Ajax.deleteRequest(entityType + '/' + id)
+                    .then(function () {
+                        self.notify(lang.translate('deleteRecordSuccess', 'messages', 'Duplicates'), 'success');
+                        self.loadReport();
+                    })
+                    .catch(function (xhr) {
+                        buttonEl.disabled = false;
+
+                        if (xhr && xhr.status === 403) {
+                            xhr.errorIsHandled = true;
+                            self.notify(lang.translate('deleteRecordForbidden', 'messages', 'Duplicates'), 'error');
+                            return;
+                        }
+
+                        self.notify(lang.translate('deleteRecordFailed', 'messages', 'Duplicates'), 'error');
+                    });
+            };
+
+            if (typeof self.confirm === 'function') {
+                self.confirm({
+                    message: message,
+                    confirmText: confirmText
+                }).then(runDelete);
+            } else if (window.confirm(message)) {
+                runDelete();
+            }
         }
     });
 });

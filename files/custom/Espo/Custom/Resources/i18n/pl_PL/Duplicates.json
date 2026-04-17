@@ -14,6 +14,14 @@
     "errors": "Ostrzeżenia",
     "debug": "Debug",
     "Lead": "Lead",
-    "Account": "Account"
+    "Account": "Account",
+    "deleteRecordTitle": "Usuń ten rekord",
+    "confirmDelete": "Usuń"
+  },
+  "messages": {
+    "deleteRecordConfirm": "Usunąć ten rekord? Zostanie usunięty zgodnie z regułami CRM (w tym kosz, jeśli jest włączony).",
+    "deleteRecordSuccess": "Rekord został usunięty.",
+    "deleteRecordFailed": "Nie udało się usunąć rekordu.",
+    "deleteRecordForbidden": "Brak uprawnień do usunięcia tego rekordu."
   }
 }
