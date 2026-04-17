@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor / IDE
+*.swp
+*.swo
+*~
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Optional: uncomment if you keep local-only VS Code settings out of the repo
+# .vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# PHP / Composer (if you add tooling later)
+/vendor/
+
+# Node (if you add a frontend toolchain later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build / release artifacts (extension ZIPs built from this repo)
+*.zip
+dist/
+build/
+out/
+
+# Cache / temp
+.cache/
+tmp/
+temp/
+*.tmp
