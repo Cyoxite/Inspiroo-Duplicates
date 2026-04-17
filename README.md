@@ -16,6 +16,14 @@ Duplicate checks currently planned or implemented:
 
 ---
 
+## Screenshot
+
+Duplicates view in EspoCRM (`#Duplicates`): grouped Lead and Account duplicates (email, website, address) with links to records and inline delete actions.
+
+![Duplicates page in EspoCRM](screenshots/duplicates-page.png)
+
+---
+
 ## Why this exists
 
 EspoCRM does not provide a convenient built-in screen for quickly reviewing duplicate emails, websites, or addresses across Leads and Accounts in a simple operational workflow.
@@ -69,6 +77,9 @@ Typical package structure:
 ├── AGENTS.md
 ├── README.md
 ├── manifest.json
+├── build_extension.py
+├── screenshots/
+│   └── duplicates-page.png
 └── files/
     ├── client/
     └── custom/
@@ -78,11 +89,59 @@ For EspoCRM installable packages, `manifest.json` and `files/` must be at the ZI
 
 ---
 
+## Building the extension package (`build_extension.py`)
+
+The repository includes `build_extension.py`, a small **Python 3** helper that produces an EspoCRM-ready ZIP: only `manifest.json` at the archive root and everything under `files/`.
+
+### Requirements
+
+- Python 3.6+ (uses the interpreter from `#!/usr/bin/env python3`)
+
+### Usage
+
+From the repository root:
+
+```bash
+python3 build_extension.py
+```
+
+By default the script:
+
+1. Reads `manifest.json` for `name` and `version`
+2. Writes **`dist/<name>-<version>.zip`** (spaces in `name` are replaced with hyphens)
+3. Prints the output path
+
+Examples:
+
+```bash
+# Explicit repo path (defaults to current directory)
+python3 build_extension.py /path/to/Espo-Duplicates
+
+# Custom output file
+python3 build_extension.py --out ./inspiroo-duplicates-extension-1.2.3.zip
+```
+
+### What goes into the ZIP
+
+- **`manifest.json`** at the ZIP root
+- **`files/**`** recursively (same layout EspoCRM expects after upload)
+
+The script skips common junk so it does not pollute the package: `.DS_Store`, `__MACOSX`, `.git`, `.idea`, `.vscode`, `.venv`, `node_modules`, `__pycache__`, and similar path segments (see `is_junk()` in the script).
+
+### Errors
+
+The script exits with a non-zero status if:
+
+- `manifest.json` is missing or invalid JSON
+- the `files/` directory is missing
+
+---
+
 ## Installation
 
 ### Via EspoCRM UI
 
-1. Build or download the extension ZIP.
+1. Build the extension ZIP (for example run `python3 build_extension.py`) or use an existing release archive.
 2. Open EspoCRM.
 3. Go to **Administration → Extensions**.
 4. Upload the ZIP package.
@@ -116,7 +175,7 @@ Common paths used by this extension:
 ### Typical workflow
 
 1. edit source files,
-2. package the extension,
+2. package the extension (`python3 build_extension.py` or your own ZIP process),
 3. install in EspoCRM,
 4. clear cache,
 5. hard refresh browser,
@@ -266,15 +325,18 @@ Document exact normalization behavior in code when extending the logic.
 When building a release ZIP:
 
 1. update version in `manifest.json`
-2. verify package root contains:
+2. build the package with **`python3 build_extension.py`** (or `--out` with your preferred filename)
+3. verify the archive root contains only:
    - `manifest.json`
    - `files/`
-3. verify route and controller paths
-4. run PHP syntax check if possible
-5. install-test in EspoCRM
-6. clear cache
-7. open `#Duplicates`
-8. confirm API returns expected JSON
+4. verify route and controller paths in source match what you ship under `files/`
+5. run PHP syntax check if possible
+6. install-test in EspoCRM
+7. clear cache
+8. open `#Duplicates`
+9. confirm API returns expected JSON
+
+The default output name is derived from `manifest.json` (`dist/<name>-<version>.zip`). Align with the recommended pattern below when using `--out`.
 
 Recommended filename pattern:
 
