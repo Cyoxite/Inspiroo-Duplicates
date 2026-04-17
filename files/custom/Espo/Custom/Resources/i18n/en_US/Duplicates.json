@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "title": "Duplicates",
+    "generatedAt": "Generated at",
+    "refresh": "Refresh",
+    "none": "No duplicate groups found.",
+    "email": "Email",
+    "website": "Website",
+    "address": "Address",
+    "duplicateGroups": "Duplicate groups",
+    "duplicateRecords": "Records in duplicate groups",
+    "maxCluster": "Largest group",
+    "notes": "Notes",
+    "errors": "Warnings",
+    "debug": "Debug",
+    "Lead": "Lead",
+    "Account": "Account"
+  }
+}

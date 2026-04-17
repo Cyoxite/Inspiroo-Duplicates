@@ -1,0 +1,9 @@
+{
+  "Duplicates": {
+    "params": {
+      "controller": "custom:controllers/duplicates",
+      "action": "index"
+    },
+    "order": 1
+  }
+}

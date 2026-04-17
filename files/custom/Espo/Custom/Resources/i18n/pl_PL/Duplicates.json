@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "title": "Duplikaty",
+    "generatedAt": "Wygenerowano",
+    "refresh": "Odśwież",
+    "none": "Nie znaleziono grup duplikatów.",
+    "email": "E-mail",
+    "website": "Strona WWW",
+    "address": "Adres",
+    "duplicateGroups": "Grupy duplikatów",
+    "duplicateRecords": "Rekordy w grupach",
+    "maxCluster": "Największa grupa",
+    "notes": "Uwagi",
+    "errors": "Ostrzeżenia",
+    "debug": "Debug",
+    "Lead": "Lead",
+    "Account": "Account"
+  }
+}

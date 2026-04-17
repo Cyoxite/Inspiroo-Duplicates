@@ -1,0 +1,10 @@
+{
+  "tabList": {
+    "duplicates": {
+      "label": "Duplicates",
+      "link": "#Duplicates",
+      "iconClass": "fas fa-clone",
+      "groupIndex": 6
+    }
+  }
+}

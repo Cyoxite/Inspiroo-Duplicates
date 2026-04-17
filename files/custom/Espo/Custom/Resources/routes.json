@@ -1,0 +1,10 @@
+[
+  {
+    "route": "/DuplicatesReport",
+    "method": "get",
+    "params": {
+      "controller": "DuplicatesReport",
+      "action": "read"
+    }
+  }
+]
